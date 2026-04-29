@@ -1,0 +1,22 @@
+[package]
+name = "efr32mg24-pac"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/fr9rx/efr32mg24b220f1536im48"
+authors = ["fr9rx <fahadhiyari0@gmail.com>"]
+description = "Peripheral Access Crate for EFR32MG24 microcontrollers"
+keywords = ["arm", "cortex-m", "efr32", "silabs", "embedded"]
+categories = ["embedded", "hardware-support", "no-std"]
+
+[dependencies]
+cortex-m = "0.7"
+vcell = "0.1"
+portable-atomic = { version = "1.10", default-features = false }
+critical-section = { version = "1.1", optional = true }
+cortex-m-rt = { version = "0.7", optional = true }
+
+[features]
+default = ["critical-section"]
+rt = ["cortex-m-rt/device"]
+critical-section = ["dep:critical-section"]
